@@ -21,7 +21,7 @@ final class VereinsportalAccountLinker
     public function __construct(private readonly array $eligibleRoles) {}
 
     /**
-     * @param array<string, mixed> $idTokenClaims
+     * @param  array<string, mixed>  $idTokenClaims
      */
     public function resolve(array $idTokenClaims): ?User
     {
