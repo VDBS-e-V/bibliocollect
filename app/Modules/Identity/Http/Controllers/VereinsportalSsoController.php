@@ -10,7 +10,6 @@ use App\Modules\Identity\Services\Sso\OidcClient;
 use App\Modules\Identity\Services\Sso\Pkce;
 use App\Modules\Identity\Services\Sso\SsoFlowSession;
 use App\Modules\Identity\Services\Sso\VereinsportalAccountLinker;
-use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -94,7 +93,9 @@ final class VereinsportalSsoController extends Controller
         Auth::login($user);
         $request->session()->regenerate();
 
-        if ($user instanceof MustVerifyEmail && ! $user->hasVerifiedEmail()) {
+        // $user (App\Models\User) implementiert MustVerifyEmail immer, anders als das lose
+        // typisierte Authenticatable von $request->user() im klassischen LoginController.
+        if (! $user->hasVerifiedEmail()) {
             return redirect()->route('verification.notice');
         }
 
