@@ -35,4 +35,10 @@ return [
         ],
     ],
 
+    'vereinsportal' => [
+        'base_url' => env('VEREINSPORTAL_BASE_URL'),
+        'client_id' => env('VEREINSPORTAL_CLIENT_ID'),
+        'client_secret' => env('VEREINSPORTAL_CLIENT_SECRET'),
+    ],
+
 ];

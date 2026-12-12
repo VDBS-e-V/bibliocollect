@@ -10,7 +10,18 @@
                     <x-ui.alert variant="success" title="Erledigt">{{ session('status') }}</x-ui.alert>
                 @endif
 
-                <form method="POST" action="{{ route('login.store') }}" class="mt-8 max-w-xl space-y-5">
+                @if (session('sso_error'))
+                    <x-ui.alert variant="error" title="Fehler">{{ session('sso_error') }}</x-ui.alert>
+                @endif
+
+                @if (config('identity.vereinsportal_sso.enabled'))
+                    <div class="mt-8 max-w-xl">
+                        <a href="{{ route('login.vereinsportal') }}" class="bc-button bc-button--secondary">Mit Vereinsportal anmelden</a>
+                    </div>
+                    <p class="mt-4 max-w-xl text-sm text-app-text-muted">— oder —</p>
+                @endif
+
+                <form method="POST" action="{{ route('login.store') }}" class="mt-4 max-w-xl space-y-5">
                     @csrf
 
                     <div>

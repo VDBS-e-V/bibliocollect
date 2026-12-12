@@ -178,6 +178,10 @@ v0.5.0 führt den ersten Ausleih- und Rückgabe-Workflow ein:
 - Mahnungen, Gebühren und Einsicht in die Ausleihhistorie bleiben Folgeschritte.
 - Die Details stehen in `docs/T4_CIRCULATION.md`.
 
+### Anmeldung über das Vereinsportal (SSO, Issue 117)
+
+Admins und Entwickler (Rollen `management`, `technical_admin`) können sich zusätzlich zur E-Mail/Passwort-Anmeldung über das Vereinsportal des VDBS e. V. anmelden (OIDC, Authorization Code + PKCE S256, analog zur Anbindung in MethodenMatrix M02). Verknüpfung bestehender Konten automatisch per E-Mail-Abgleich beim ersten Login (`VereinsportalAccountLinker`); jede Abweichung (Portal nicht erreichbar, ungültiges ID-Token, kein passendes oder nicht berechtigtes Konto) führt fail-closed zur selben allgemeinen Fehlermeldung. Per `.env` (`VEREINSPORTAL_SSO_ENABLED`) abschaltbar; ohne Konfiguration unverändert nur E-Mail/Passwort. Details, Einrichtung und bewusst nicht Gebautes in `docs/VEREINSPORTAL_SSO.md`.
+
 ### Keine doppelten Vormerkungen (v0.24.0)
 
 Ein Ausleihkonto kann einen Titel nur einmal offen (wartend oder bereitgelegt) vorgemerkt haben, auch über verschiedene Ausgaben desselben Titels. Die Anwendung prüft das schon beim Vormerken; zusätzlich sichert ein eindeutiger Schlüssel in der Datenbank (`open_key`) es auch bei gleichzeitigen Anfragen. Vorhandene Doppelte werden bei der Migration bereinigt: Die älteste bleibt, spätere gelten als storniert. Nach Erfüllung, Stornierung oder Ablauf ist eine neue Vormerkung wieder möglich.
