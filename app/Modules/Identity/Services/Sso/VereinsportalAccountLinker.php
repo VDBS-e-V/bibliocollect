@@ -28,7 +28,11 @@ final class VereinsportalAccountLinker
         $sub = $idTokenClaims['sub'] ?? null;
         $email = $idTokenClaims['email'] ?? null;
 
-        if (! is_string($sub) || $sub === '' || ! is_string($email) || $email === '') {
+        if (! is_string($sub) || $sub === '') {
+            return null;
+        }
+
+        if (! is_string($email) || $email === '') {
             return null;
         }
 
