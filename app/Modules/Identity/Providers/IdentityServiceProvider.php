@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace App\Modules\Identity\Providers;
 
+use App\Modules\Identity\Services\Sso\OidcClient;
+use App\Modules\Identity\Services\Sso\OidcDiscoveryClient;
+use App\Modules\Identity\Services\Sso\VereinsportalAccountLinker;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Auth\Notifications\VerifyEmail;
 use Illuminate\Notifications\Messages\MailMessage;
@@ -11,6 +14,25 @@ use Illuminate\Support\ServiceProvider;
 
 final class IdentityServiceProvider extends ServiceProvider
 {
+    public function register(): void
+    {
+        $this->app->singleton(OidcDiscoveryClient::class, static fn (): OidcDiscoveryClient => new OidcDiscoveryClient(
+            baseUrl: (string) config('services.vereinsportal.base_url'),
+        ));
+
+        $this->app->bind(OidcClient::class, static fn ($app): OidcClient => new OidcClient(
+            discovery: $app->make(OidcDiscoveryClient::class),
+            clientId: (string) config('services.vereinsportal.client_id'),
+            clientSecret: (string) config('services.vereinsportal.client_secret'),
+            redirectUri: route('login.vereinsportal.callback'),
+            scopes: (string) config('identity.vereinsportal_sso.scopes'),
+        ));
+
+        $this->app->bind(VereinsportalAccountLinker::class, static fn (): VereinsportalAccountLinker => new VereinsportalAccountLinker(
+            eligibleRoles: (array) config('identity.vereinsportal_sso.eligible_roles'),
+        ));
+    }
+
     public function boot(): void
     {
         $this->loadMigrationsFrom(__DIR__.'/../database/migrations');

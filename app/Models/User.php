@@ -28,6 +28,8 @@ use Illuminate\Support\Str;
  * @property Carbon|null $disabled_at
  * @property string|null $disabled_reason
  * @property bool $reminders_enabled
+ * @property string|null $vereinsportal_sub
+ * @property Carbon|null $vereinsportal_linked_at
  */
 #[Fillable(['name', 'email', 'password', 'patron_id'])]
 #[Hidden(['password', 'remember_token'])]
@@ -88,6 +90,7 @@ class User extends Authenticatable implements AuthorizesPermissions, MustVerifyE
             'disabled_at' => 'datetime',
             'reminders_enabled' => 'boolean',
             'password' => 'hashed',
+            'vereinsportal_linked_at' => 'datetime',
         ];
     }
 }
